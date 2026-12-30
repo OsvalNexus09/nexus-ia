@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b12;
+ color:#e9f5f2;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+}
+main{
+ width:100%;
+ max-width:650px;
+ padding:25px 20px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #26343a;
+ padding:15px 0;
+}
+.logo{font-size:25px;font-weight:bold;letter-spacing:4px;color:#65e6b4}
+.status{font-size:11px;color:#65e6b4}
+.center{text-align:center;margin:55px 0 35px}
+.orb{
+ width:145px;height:145px;
+ margin:auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#a8ffe4 0%,#269b85 25%,#182e4a 65%,#10131e 75%);
+ box-shadow:0 0 35px #24c99a,0 0 85px #4c3b9b;
+ animation:pulse 3s infinite ease-in-out;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.07);box-shadow:0 0 60px #24c99a,0 0 100px #4c3b9b}
+}
+h1{font-size:26px;letter-spacing:3px;margin-bottom:8px}
+.subtitle{color:#82949b;font-size:13px}
+.chat{
+ background:#111923;
+ border:1px solid #263b40;
+ border-radius:15px;
+ padding:18px;
+ min-height:130px;
+ margin-bottom:18px;
+}
+.message{font-size:14px;line-height:1.6;color:#c9d8d6}
+.controls{display:flex;gap:10px}
+input{
+ flex:1;min-width:0;
+ padding:15px;
+ border-radius:10px;
+ border:1px solid #31534e;
+ background:#101923;color:white;
+ font-size:15px;
+}
+button{
+ border:0;border-radius:10px;
+ background:#187e68;color:white;
+ padding:13px 17px;
+ font-weight:bold;
+}
+button:active{opacity:.7}
+.voice{
+ display:block;width:100%;
+ margin-top:12px;
+ padding:16px;
+ background:#25204c;
+ border:1px solid #6852a0;
+}
+footer{text-align:center;margin-top:35px;color:#65747d;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo">NEXUS AI</div>
+ <div class="status">● SISTEMA INICIALIZADO</div>
+</header>
+
+<section class="center">
+ <div class="orb"></div>
+ <h1>HOLA, SOY NEXUS</h1>
+ <p class="subtitle">Tu asistente personal de inteligencia artificial</p>
+</section>
+
+<section class="chat">
+ <div class="message" id="respuesta">
+  NEXUS: Hola. Mi interfaz está preparada.
+  Estoy esperando que comencemos a conversar.
+ </div>
+</section>
+
+<div class="controls">
+ <input id="mensaje" placeholder="Escribe un mensaje...">
+ <button onclick="enviar()">Enviar</button>
+</div>
+
+<button class="voice" onclick="hablar()">🎙 ACTIVAR VOZ</button>
+
+<footer>NEXUS AI · PROYECTO PERSONAL · VERSIÓN 0.1</footer>
+</main>
+
+<script>
+function enviar(){
+ const campo=document.getElementById("mensaje");
+ const texto=campo.value.trim();
+ if(!texto)return;
+
+ document.getElementById("respuesta").textContent=
+ "TÚ: "+texto+
+ " | NEXUS: Mi interfaz está funcionando. Todavía falta conectar mi motor de inteligencia artificial.";
+
+ campo.value="";
+}
+
+function hablar(){
+ if(!("speechSynthesis" in window)){
+  alert("Tu navegador no admite voz hablada.");
+  return;
+ }
+ const voz=new SpeechSynthesisUtterance(
+ "Hola. Soy Nexus, tu asistente personal."
+ );
+ voz.lang="es-MX";
+ window.speechSynthesis.speak(voz);
+}
+</script>
+</body>
+</html>
